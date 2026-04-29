@@ -7,55 +7,73 @@ class TicTacToe {
             {' ', ' ', ' '}
     };
 
-    // 🔹 UC9: Check Winner
+    // 🔹 Check Draw
+    static boolean isDraw() {
+
+        // Step 1: Check if any empty cell exists
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+
+                if (board[i][j] == ' ') {
+                    return false; // still moves left → not draw
+                }
+            }
+        }
+
+        // Step 2: If board is full, check no winner
+        if (!checkWin('X') && !checkWin('O')) {
+            return true; // draw condition met
+        }
+
+        return false;
+    }
+
+    // 🔹 Reuse UC9 method
     static boolean checkWin(char symbol) {
 
-        // ✅ Check Rows
+        // rows
         for (int i = 0; i < 3; i++) {
             if (board[i][0] == symbol &&
                     board[i][1] == symbol &&
-                    board[i][2] == symbol) {
+                    board[i][2] == symbol)
                 return true;
-            }
         }
 
-        // ✅ Check Columns
+        // columns
         for (int j = 0; j < 3; j++) {
             if (board[0][j] == symbol &&
                     board[1][j] == symbol &&
-                    board[2][j] == symbol) {
+                    board[2][j] == symbol)
                 return true;
-            }
         }
 
-        // ✅ Check Diagonal (Top-left to Bottom-right)
+        // diagonals
         if (board[0][0] == symbol &&
                 board[1][1] == symbol &&
-                board[2][2] == symbol) {
+                board[2][2] == symbol)
             return true;
-        }
 
-        // ✅ Check Diagonal (Top-right to Bottom-left)
         if (board[0][2] == symbol &&
                 board[1][1] == symbol &&
-                board[2][0] == symbol) {
+                board[2][0] == symbol)
             return true;
-        }
 
-        return false; // ❌ No win found
+        return false;
     }
 
     public static void main(String[] args) {
 
-        // Example test
-        board[0][0] = 'X';
-        board[0][1] = 'X';
-        board[0][2] = 'X';
+        // Example: Fill board with no winner
+        board = new char[][] {
+                {'X','O','X'},
+                {'X','O','O'},
+                {'O','X','X'}
+        };
 
-        if (checkWin('X')) {
-            System.out.println("X wins!");
+        if (isDraw()) {
+            System.out.println("Game is a Draw!");
         } else {
-            System.out.println("No winner yet.");
+            System.out.println("Game is not a draw.");
         }
     }
 }
