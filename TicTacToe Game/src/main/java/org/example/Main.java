@@ -1,44 +1,35 @@
 package org.example;
-public class Main {
+class TicTacToe {
 
-    static char[][] board = new char[3][3];
+    // 3x3 board
+    static char[][] board = {
+            {' ', ' ', ' '},
+            {' ', ' ', ' '},
+            {' ', ' ', ' '}
+    };
+
+    // 🔹 Method to place move
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;  // update board
+    }
+
+    // 🔹 Method to print board
+    static void printBoard() {
+        for(int i = 0; i < 3; i++) {
+            for(int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " | ");
+            }
+            System.out.println();
+        }
+    }
 
     public static void main(String[] args) {
 
-        initializeBoard();
+        // Example moves
+        placeMove(0, 0, 'X'); // Player move
+        placeMove(1, 1, 'O'); // Computer move
 
-        int row = 1;
-        int col = 1;
-
-        if (isValidMove(row, col)) {
-            System.out.println("Move is valid.");
-        } else {
-            System.out.println("Invalid move.");
-        }
-    }
-
-    // Initialize board with '-'
-    static void initializeBoard() {
-        for (int r = 0; r < 3; r++) {
-            for (int c = 0; c < 3; c++) {
-                board[r][c] = '-';
-            }
-        }
-    }
-
-    // Validate move
-    static boolean isValidMove(int row, int col) {
-
-        // Check bounds
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-
-        // Check if cell is empty
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
+        // Display updated board
+        printBoard();
     }
 }
